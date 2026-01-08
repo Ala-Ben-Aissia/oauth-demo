@@ -1,4 +1,4 @@
-import {data, Form, redirect} from 'react-router'
+import {data, Form, Link, redirect} from 'react-router'
 import {sessionCookie} from '~/utils/session.server'
 import type {Route} from './+types/profile'
 
@@ -23,7 +23,7 @@ export async function loader({request}: Route.LoaderArgs) {
 	}
 
 	try {
-		const response = await fetch(process.env.AUTH0_USER_INFO_URL, {
+		const response = await fetch(process.env.AUTH0_USER_INFO_URL!, {
 			headers: {Authorization: `Bearer ${accessToken}`},
 		})
 
@@ -43,62 +43,92 @@ export default function Profile({loaderData}: Route.ComponentProps) {
 	const {user} = loaderData
 
 	return (
-		<div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-12 px-4 sm:px-6 lg:px-8">
-			<div className="max-w-3xl mx-auto">
+		<div className="min-h-screen bg-linear-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-blue-900 py-12 px-4 sm:px-6 lg:px-8">
+			{/* Background Pattern */}
+			<div className="absolute inset-0 opacity-5 pointer-events-none">
+				<div
+					className="absolute inset-0"
+					style={{
+						backgroundImage:
+							'radial-gradient(circle at 2px 2px, rgb(59, 130, 246) 1px, transparent 0)',
+						backgroundSize: '32px 32px',
+					}}
+				></div>
+			</div>
+
+			<div className="relative max-w-4xl mx-auto">
+				{/* Back Button */}
+				<Link
+					to="/"
+					className="inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white mb-8 transition-colors"
+				>
+					<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+						<path
+							strokeLinecap="round"
+							strokeLinejoin="round"
+							strokeWidth={2}
+							d="M15 19l-7-7 7-7"
+						/>
+					</svg>
+					Back to home
+				</Link>
+
 				{/* Profile Card */}
-				<div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
-					{/* Header Gradient */}
-					<div className="h-32 bg-linear-to-r from-blue-500 to-purple-600"></div>
+				<div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden border border-gray-100 dark:border-gray-700">
+					{/* Header Gradient - FIXED CSS */}
+					<div className="h-40 bg-linear-to-r from-blue-500 via-purple-500 to-blue-600"></div>
 
 					{/* Profile Content */}
-					<div className="relative px-6 pb-6">
+					<div className="relative px-8 pb-8">
 						{/* Avatar */}
-						<div className="absolute -top-16 left-6">
-							<img
-								src={user.picture}
-								alt={user.name}
-								className="w-32 h-32 rounded-full border-4 border-white dark:border-gray-800 shadow-lg"
-							/>
-							{user.email_verified && (
-								<div className="absolute bottom-2 right-2 bg-green-500 rounded-full p-1.5">
-									<svg
-										className="w-4 h-4 text-white"
-										fill="none"
-										viewBox="0 0 24 24"
-										stroke="currentColor"
-									>
-										<path
-											strokeLinecap="round"
-											strokeLinejoin="round"
-											strokeWidth={3}
-											d="M5 13l4 4L19 7"
-										/>
-									</svg>
-								</div>
-							)}
+						<div className="absolute -top-20 left-8">
+							<div className="relative">
+								<img
+									src={user.picture}
+									alt={user.name}
+									className="w-36 h-36 rounded-full border-4 border-white dark:border-gray-800 shadow-xl"
+								/>
+								{user.email_verified && (
+									<div className="absolute bottom-2 right-2 bg-green-500 rounded-full p-2 shadow-lg">
+										<svg
+											className="w-5 h-5 text-white"
+											fill="none"
+											viewBox="0 0 24 24"
+											stroke="currentColor"
+										>
+											<path
+												strokeLinecap="round"
+												strokeLinejoin="round"
+												strokeWidth={3}
+												d="M5 13l4 4L19 7"
+											/>
+										</svg>
+									</div>
+								)}
+							</div>
 						</div>
 
-						{/* User Info & Logout Buttons */}
+						{/* User Info & Actions */}
 						<div className="pt-20">
-							<div className="flex items-start justify-between flex-wrap gap-4">
+							<div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
 								<div>
-									<h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+									<h1 className="text-4xl font-bold text-gray-900 dark:text-white">
 										{user.name}
 									</h1>
 									{user.nickname && (
-										<p className="text-lg text-gray-600 dark:text-gray-400 mt-1">
+										<p className="text-xl text-gray-600 dark:text-gray-400 mt-2">
 											@{user.nickname}
 										</p>
 									)}
 								</div>
 
 								{/* Logout Options */}
-								<div className="flex gap-2">
+								<div className="flex flex-col sm:flex-row gap-2">
 									{/* Local Logout */}
 									<Form method="post" action="/auth/logout">
 										<button
 											type="submit"
-											className="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
+											className="w-full sm:w-auto px-5 py-2.5 bg-gray-600 hover:bg-gray-700 text-white rounded-xl font-medium transition-all shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
 											title="Sign out of this app only"
 										>
 											Sign Out
@@ -109,7 +139,7 @@ export default function Profile({loaderData}: Route.ComponentProps) {
 									<Form method="post" action="/auth/logout?global=true">
 										<button
 											type="submit"
-											className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+											className="w-full sm:w-auto px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-medium transition-all shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
 											title="Sign out everywhere (including Auth0)"
 										>
 											Sign Out Everywhere
@@ -121,61 +151,76 @@ export default function Profile({loaderData}: Route.ComponentProps) {
 					</div>
 				</div>
 
-				{/* Details Card */}
-				<div className="mt-6 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
-					<h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">
+				{/* Account Information */}
+				<div className="mt-6 bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 border border-gray-100 dark:border-gray-700">
+					<h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+						<div className="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center">
+							<svg
+								className="w-5 h-5 text-blue-600 dark:text-blue-400"
+								fill="none"
+								viewBox="0 0 24 24"
+								stroke="currentColor"
+							>
+								<path
+									strokeLinecap="round"
+									strokeLinejoin="round"
+									strokeWidth={2}
+									d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+								/>
+							</svg>
+						</div>
 						Account Information
 					</h2>
 
-					<div className="space-y-4">
+					<div className="grid md:grid-cols-2 gap-6">
 						{/* Email */}
-						<div className="flex items-center justify-between py-3 border-b border-gray-200 dark:border-gray-700">
-							<div className="flex items-center gap-3">
-								<div className="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center">
-									<svg
-										className="w-5 h-5 text-blue-600 dark:text-blue-400"
-										fill="none"
-										viewBox="0 0 24 24"
-										stroke="currentColor"
-									>
-										<path
-											strokeLinecap="round"
-											strokeLinejoin="round"
-											strokeWidth={2}
-											d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-										/>
-									</svg>
-								</div>
-								<div>
-									<p className="text-sm text-gray-500 dark:text-gray-400">Email</p>
-									<p className="text-base font-medium text-gray-900 dark:text-white">
-										{user.email}
-									</p>
-								</div>
+						<div className="flex items-start gap-4 p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl">
+							<div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-xl flex items-center justify-center shrink-0">
+								<svg
+									className="w-6 h-6 text-blue-600 dark:text-blue-400"
+									fill="none"
+									viewBox="0 0 24 24"
+									stroke="currentColor"
+								>
+									<path
+										strokeLinecap="round"
+										strokeLinejoin="round"
+										strokeWidth={2}
+										d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+									/>
+								</svg>
 							</div>
-							{user.email_verified ? (
-								<span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200">
-									<svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-										<path
-											fillRule="evenodd"
-											d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-											clipRule="evenodd"
-										/>
-									</svg>
-									Verified
-								</span>
-							) : (
-								<span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200">
-									Unverified
-								</span>
-							)}
+							<div className="flex-1 min-w-0">
+								<p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
+									Email Address
+								</p>
+								<p className="text-base font-semibold text-gray-900 dark:text-white break-all">
+									{user.email}
+								</p>
+								{user.email_verified ? (
+									<span className="inline-flex items-center gap-1 mt-2 px-2 py-1 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200">
+										<svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+											<path
+												fillRule="evenodd"
+												d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+												clipRule="evenodd"
+											/>
+										</svg>
+										Verified
+									</span>
+								) : (
+									<span className="inline-flex items-center gap-1 mt-2 px-2 py-1 rounded-full text-xs font-medium bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200">
+										Unverified
+									</span>
+								)}
+							</div>
 						</div>
 
 						{/* User ID */}
-						<div className="flex items-center gap-3 py-3 border-b border-gray-200 dark:border-gray-700">
-							<div className="w-10 h-10 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center">
+						<div className="flex items-start gap-4 p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl">
+							<div className="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-xl flex items-center justify-center shrink-0">
 								<svg
-									className="w-5 h-5 text-purple-600 dark:text-purple-400"
+									className="w-6 h-6 text-purple-600 dark:text-purple-400"
 									fill="none"
 									viewBox="0 0 24 24"
 									stroke="currentColor"
@@ -189,8 +234,10 @@ export default function Profile({loaderData}: Route.ComponentProps) {
 								</svg>
 							</div>
 							<div className="flex-1 min-w-0">
-								<p className="text-sm text-gray-500 dark:text-gray-400">User ID</p>
-								<p className="text-sm font-mono text-gray-900 dark:text-white truncate">
+								<p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
+									User ID
+								</p>
+								<p className="text-sm font-mono text-gray-900 dark:text-white break-all">
 									{user.sub}
 								</p>
 							</div>
@@ -198,10 +245,10 @@ export default function Profile({loaderData}: Route.ComponentProps) {
 
 						{/* Full Name */}
 						{(user.given_name || user.family_name) && (
-							<div className="flex items-center gap-3 py-3 border-b border-gray-200 dark:border-gray-700">
-								<div className="w-10 h-10 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center">
+							<div className="flex items-start gap-4 p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl">
+								<div className="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-xl flex items-center justify-center shrink-0">
 									<svg
-										className="w-5 h-5 text-green-600 dark:text-green-400"
+										className="w-6 h-6 text-green-600 dark:text-green-400"
 										fill="none"
 										viewBox="0 0 24 24"
 										stroke="currentColor"
@@ -215,8 +262,10 @@ export default function Profile({loaderData}: Route.ComponentProps) {
 									</svg>
 								</div>
 								<div>
-									<p className="text-sm text-gray-500 dark:text-gray-400">Full Name</p>
-									<p className="text-base font-medium text-gray-900 dark:text-white">
+									<p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
+										Full Name
+									</p>
+									<p className="text-base font-semibold text-gray-900 dark:text-white">
 										{user.given_name} {user.family_name}
 									</p>
 								</div>
@@ -224,10 +273,10 @@ export default function Profile({loaderData}: Route.ComponentProps) {
 						)}
 
 						{/* Last Updated */}
-						<div className="flex items-center gap-3 py-3">
-							<div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+						<div className="flex items-start gap-4 p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl">
+							<div className="w-12 h-12 bg-orange-100 dark:bg-orange-900 rounded-xl flex items-center justify-center shrink-0">
 								<svg
-									className="w-5 h-5 text-gray-600 dark:text-gray-400"
+									className="w-6 h-6 text-orange-600 dark:text-orange-400"
 									fill="none"
 									viewBox="0 0 24 24"
 									stroke="currentColor"
@@ -241,12 +290,18 @@ export default function Profile({loaderData}: Route.ComponentProps) {
 								</svg>
 							</div>
 							<div>
-								<p className="text-sm text-gray-500 dark:text-gray-400">Last Updated</p>
-								<p className="text-base font-medium text-gray-900 dark:text-white">
+								<p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
+									Last Updated
+								</p>
+								<p className="text-base font-semibold text-gray-900 dark:text-white">
 									{new Date(user.updated_at).toLocaleDateString('en-US', {
 										year: 'numeric',
 										month: 'long',
 										day: 'numeric',
+									})}
+								</p>
+								<p className="text-sm text-gray-500 dark:text-gray-400">
+									{new Date(user.updated_at).toLocaleTimeString('en-US', {
 										hour: '2-digit',
 										minute: '2-digit',
 									})}
@@ -257,29 +312,33 @@ export default function Profile({loaderData}: Route.ComponentProps) {
 				</div>
 
 				{/* Info Box */}
-				<div className="mt-6 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
-					<div className="flex gap-3">
-						<svg
-							className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5"
-							fill="none"
-							viewBox="0 0 24 24"
-							stroke="currentColor"
-						>
-							<path
-								strokeLinecap="round"
-								strokeLinejoin="round"
-								strokeWidth={2}
-								d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-							/>
-						</svg>
+				<div className="mt-6 bg-blue-50 dark:bg-blue-900/20 border-2 border-blue-200 dark:border-blue-800 rounded-2xl p-6">
+					<div className="flex gap-4">
+						<div className="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-xl flex items-center justify-center shrink-0">
+							<svg
+								className="w-6 h-6 text-blue-600 dark:text-blue-400"
+								fill="none"
+								viewBox="0 0 24 24"
+								stroke="currentColor"
+							>
+								<path
+									strokeLinecap="round"
+									strokeLinejoin="round"
+									strokeWidth={2}
+									d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+								/>
+							</svg>
+						</div>
 						<div className="text-sm">
-							<p className="font-medium text-blue-900 dark:text-blue-200">
+							<p className="font-semibold text-blue-900 dark:text-blue-200 text-base mb-2">
 								Logout Options
 							</p>
-							<p className="text-blue-700 dark:text-blue-300 mt-1">
-								<strong>Sign Out:</strong> Logs you out of this app only.{' '}
-								<strong>Sign Out Everywhere:</strong> Logs you out of this app and Auth0
-								completely.
+							<p className="text-blue-700 dark:text-blue-300 leading-relaxed">
+								<strong>Sign Out:</strong> Logs you out of this app only. Your Auth0
+								session remains active.
+								<br />
+								<strong>Sign Out Everywhere:</strong> Logs you out of this app and
+								terminates your Auth0 session completely.
 							</p>
 						</div>
 					</div>

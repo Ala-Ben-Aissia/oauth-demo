@@ -34,9 +34,9 @@ export function Layout({children}: {children: React.ReactNode}) {
 			</head>
 			<body>
 				<main>
-					<div className="min-h-screen flex items-center justify-center bg-linear-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 px-4 py-12">
-						{children}
-					</div>
+					{/* <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 px-4 py-12"> */}
+					{children}
+					{/* </div> */}
 				</main>
 				<ScrollRestoration />
 				<Scripts />
