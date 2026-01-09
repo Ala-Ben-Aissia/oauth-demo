@@ -7,19 +7,25 @@ export async function loader({request}: Route.LoaderArgs) {
 	const url = new URL(request.url)
 	const code = url.searchParams.get('code')
 	const error = url.searchParams.get('error')
+	const session = await sessionCookie.getSession(request.headers.get('Cookie'))
 
 	// Handle OAuth errors
 	if (error) {
+		if (error === 'access_denied') {
+			return redirect('/', {
+				headers: {
+					'Set-Cookie': await sessionCookie.destroySession(session),
+				},
+			})
+		}
 		const errorDescription = url.searchParams.get('error_description')
 		throw data(`OAuth Error: ${error} - ${errorDescription}`, {
 			status: 400,
-			headers: {'Content-Type': 'text/plain'},
 		})
 	}
 
 	invariant(code, 'Missing authorization code')
 
-	const session = await sessionCookie.getSession(request.headers.get('Cookie'))
 	const codeVerifier = session.get('code_verifier')
 	const state = session.get('state')
 
