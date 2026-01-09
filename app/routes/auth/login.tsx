@@ -1,6 +1,6 @@
 import {Form, Link, redirect} from 'react-router'
 import {Auth0Icon, GithubIcon, GoogleIcon} from '~/components/icons'
-import {generateState, invariant, PKCE} from '~/utils/misc'
+import {generateState, invariant, isExpired, PKCE} from '~/utils/misc'
 import {sessionCookie} from '~/utils/session.server'
 import type {Route} from './+types/login'
 
@@ -11,8 +11,12 @@ export function meta() {
 	]
 }
 
-export function loader() {
-	return {}
+export async function loader({request}: Route.LoaderArgs) {
+	const session = await sessionCookie.getSession(request.headers.get('Cookie'))
+	if (session.has('id_token') && !isExpired(session.get('expires_at'))) {
+		return redirect('/profile')
+	}
+	return null
 }
 
 function githubAction(request: Request) {
@@ -45,6 +49,7 @@ async function auth0Action(request: Request) {
 	authorizationUrl.searchParams.set('state', state)
 	authorizationUrl.searchParams.set('code_challenge', codeChallenge)
 	authorizationUrl.searchParams.set('code_challenge_method', 'S256')
+	authorizationUrl.searchParams.set('max_age', (60 * 60 * 24 * 7).toString())
 
 	return redirect(authorizationUrl.toString(), {
 		headers: {

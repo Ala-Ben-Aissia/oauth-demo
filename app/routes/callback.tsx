@@ -63,15 +63,16 @@ export async function loader({request}: Route.LoaderArgs) {
 			id_token: string
 			scope: string
 			token_type: string
-			expires_in: number
+			expires_in: number // in seconds
 		}
-
+		console.log({tokens})
 		// Store tokens in session
 		session.set('access_token', tokens.access_token)
 		session.set('id_token', tokens.id_token)
 		session.set('scope', tokens.scope)
 		session.set('token_type', tokens.token_type)
-		session.set('expires_in', tokens.expires_in)
+		const expiresAt = Date.now() + tokens.expires_in * 1000
+		session.set('expires_at', expiresAt)
 
 		// Clear OAuth flow data
 		session.unset('code_verifier')
@@ -79,9 +80,7 @@ export async function loader({request}: Route.LoaderArgs) {
 
 		return redirect('/profile', {
 			headers: {
-				'Set-Cookie': await sessionCookie.commitSession(session, {
-					maxAge: 60 * 60 * 24 * 7, // 7 days
-				}),
+				'Set-Cookie': await sessionCookie.commitSession(session),
 			},
 		})
 	} catch (error) {

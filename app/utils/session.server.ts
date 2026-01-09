@@ -7,7 +7,7 @@ type SessionData = {
 	id_token: string
 	scope: string
 	token_type: string
-	expires_in: number
+	expires_at: number
 }
 
 export const sessionCookie = createCookieSessionStorage<SessionData>({
@@ -18,6 +18,6 @@ export const sessionCookie = createCookieSessionStorage<SessionData>({
 		httpOnly: true,
 		secure: process.env.NODE_ENV === 'production',
 		secrets: process.env.SESSION_SECRET.split(','),
-		maxAge: 60 * 10, // 10 minutes
+		maxAge: 60 * 60 * 24 * 7, // 7 days
 	},
 })
