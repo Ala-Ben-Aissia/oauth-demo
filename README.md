@@ -404,6 +404,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - GitHub: [@Ala-Ben-Aissia](https://github.com/Ala-Ben-Aissia)
 - LinkedIn: [Ala](https://linkedin.com/in/ala-ben-aissia)
 - Portfolio: [ala-ben-aissia.vercel.app](https://ala-ben-aissia.vercel.app)
+- Live Project: [oauth-demo-kappa.vercel.app](https://oauth-demo-kappa.vercel.app)
 
 ## 🙏 Acknowledgments
 
