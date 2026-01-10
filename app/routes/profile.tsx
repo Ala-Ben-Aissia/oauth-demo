@@ -74,7 +74,7 @@ export default function Profile({loaderData}: Route.ComponentProps) {
 				{/* Profile Card */}
 				<div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden border border-gray-100 dark:border-gray-700">
 					{/* Header Gradient - FIXED CSS */}
-					<div className="h-40 bg-linear-to-r from-blue-500 via-purple-500 to-blue-600"></div>
+					<img className="h-40 w-full object-cover" src="/auth0_banner.png"></img>
 
 					{/* Profile Content */}
 					<div className="relative px-8 pb-8">
