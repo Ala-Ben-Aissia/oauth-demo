@@ -2,7 +2,7 @@ import {data, Form, Link, redirect} from 'react-router'
 import {requireAuthentication} from '~/utils/misc'
 import {sessionCookie} from '~/utils/session.server'
 import type {Route} from './+types/profile'
-import auth0Banner from '/auth0_banner.png'
+import auth0Banner from '/auth0_banner.avif'
 
 interface Auth0User {
 	sub: string
