@@ -1,6 +1,12 @@
 import {Form, Link, redirect} from 'react-router'
 import {Auth0Icon, GithubIcon, GoogleIcon} from '~/components/icons'
-import {generateState, invariant, PKCE, requireAnonymous} from '~/utils/misc'
+import {
+	generateState,
+	getDomainURL,
+	invariant,
+	PKCE,
+	requireAnonymous,
+} from '~/utils/misc'
 import {sessionCookie} from '~/utils/session.server'
 import type {Route} from './+types/login'
 
@@ -39,7 +45,8 @@ async function auth0Action(request: Request) {
 	// Build Auth0 authorization URL
 	const authorizationUrl = new URL(process.env.AUTH0_AUTHORIZATION_URL)
 	authorizationUrl.searchParams.set('client_id', process.env.AUTH0_CLIENT_ID)
-	authorizationUrl.searchParams.set('redirect_uri', process.env.AUTH0_CALLBACK_URL)
+	const redirectUri = `${getDomainURL(request)}/callback`
+	authorizationUrl.searchParams.set('redirect_uri', redirectUri)
 	authorizationUrl.searchParams.set('response_type', 'code')
 	authorizationUrl.searchParams.set('scope', 'openid email profile offline_access') // offline_access for refresh tokens
 	authorizationUrl.searchParams.set('state', state)

@@ -1,7 +1,7 @@
 import {jwtDecode} from 'jwt-decode'
 import {data, redirect} from 'react-router'
 import {logger} from '~/utils/logger.server'
-import {invariant} from '~/utils/misc'
+import {getDomainURL, invariant} from '~/utils/misc'
 import {sessionCookie} from '~/utils/session.server'
 import type {Route} from './+types/callback'
 
@@ -42,13 +42,14 @@ export async function loader({request}: Route.LoaderArgs) {
 
 	try {
 		// Exchange authorization code for tokens
+		const redirectUri = `${getDomainURL(request)}/callback`
 		const response = await fetch(process.env.AUTH0_TOKEN_URL, {
 			method: 'POST',
 			headers: {'Content-Type': 'application/json'},
 			body: JSON.stringify({
 				grant_type: 'authorization_code',
 				code: code,
-				redirect_uri: process.env.AUTH0_REDIRECT_URI,
+				redirect_uri: redirectUri,
 				client_id: process.env.AUTH0_CLIENT_ID,
 				client_secret: process.env.AUTH0_CLIENT_SECRET,
 				code_verifier: codeVerifier,

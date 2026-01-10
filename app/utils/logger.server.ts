@@ -1,6 +1,6 @@
 import chalk from 'chalk'
 
-const isDev = process.env.NODE_ENV === 'development'
+const isDev = import.meta.env.DEV
 
 /**
  * Formats a value for logging - handles objects, arrays, errors, and primitives.
@@ -39,10 +39,7 @@ export const logger = {
 	 */
 	auth: (...message: any[]) => {
 		if (isDev) {
-			console.log(
-				chalk.bold.bgCyan(' AUTH '),
-				chalk.cyan(formatMessage(...message)),
-			)
+			console.log(chalk.bold.bgCyan(' AUTH '), chalk.cyan(formatMessage(...message)))
 		}
 	},
 
@@ -52,10 +49,7 @@ export const logger = {
 	 */
 	info: (...message: any[]) => {
 		if (isDev) {
-			console.log(
-				chalk.bold.bgBlue(' INFO '),
-				chalk.blue(formatMessage(...message)),
-			)
+			console.log(chalk.bold.bgBlue(' INFO '), chalk.blue(formatMessage(...message)))
 		}
 	},
 
@@ -65,10 +59,7 @@ export const logger = {
 	 */
 	debug: (...message: any[]) => {
 		if (isDev) {
-			console.log(
-				chalk.bold.bgGray(' DEBUG '),
-				chalk.gray(formatMessage(...message)),
-			)
+			console.log(chalk.bold.bgGray(' DEBUG '), chalk.gray(formatMessage(...message)))
 		}
 	},
 
@@ -78,10 +69,7 @@ export const logger = {
 	 */
 	warn: (...message: any[]) => {
 		if (isDev) {
-			console.warn(
-				chalk.bold.bgYellow(' WARN '),
-				chalk.yellow(formatMessage(...message)),
-			)
+			console.warn(chalk.bold.bgYellow(' WARN '), chalk.yellow(formatMessage(...message)))
 		}
 	},
 
@@ -91,10 +79,7 @@ export const logger = {
 	 */
 	error: (...message: any[]) => {
 		if (isDev) {
-			console.error(
-				chalk.bold.bgRed(' ERROR '),
-				chalk.red(formatMessage(...message)),
-			)
+			console.error(chalk.bold.bgRed(' ERROR '), chalk.red(formatMessage(...message)))
 		}
 	},
 
@@ -104,10 +89,7 @@ export const logger = {
 	 */
 	success: (...message: any[]) => {
 		if (isDev) {
-			console.log(
-				chalk.bold.bgGreen(' SUCCESS '),
-				chalk.green(formatMessage(...message)),
-			)
+			console.log(chalk.bold.bgGreen(' SUCCESS '), chalk.green(formatMessage(...message)))
 		}
 	},
 }

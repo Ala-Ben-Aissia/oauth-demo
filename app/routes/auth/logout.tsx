@@ -1,4 +1,5 @@
 import {redirect} from 'react-router'
+import {getDomainURL} from '~/utils/misc'
 import {sessionCookie} from '~/utils/session.server'
 import type {Route} from './+types/logout'
 
@@ -16,7 +17,7 @@ export async function loader({request}: Route.LoaderArgs) {
 
 		logoutUrl.searchParams.set('client_id', process.env.AUTH0_CLIENT_ID)
 
-		const postLogoutRedirectUri = `${url.origin}/auth/login`
+		const postLogoutRedirectUri = `${getDomainURL(request)}/auth/login`
 		logoutUrl.searchParams.set(
 			'post_logout_redirect_uri',
 			encodeURIComponent(postLogoutRedirectUri)
