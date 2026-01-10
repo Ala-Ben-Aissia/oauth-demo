@@ -18,10 +18,7 @@ export async function loader({request}: Route.LoaderArgs) {
 		logoutUrl.searchParams.set('client_id', process.env.AUTH0_CLIENT_ID)
 
 		const postLogoutRedirectUri = `${getDomainURL(request)}/auth/login`
-		logoutUrl.searchParams.set(
-			'post_logout_redirect_uri',
-			encodeURIComponent(postLogoutRedirectUri)
-		)
+		logoutUrl.searchParams.set('returnTo', postLogoutRedirectUri)
 
 		// Optional but recommended for security/better behavior
 		const idToken = session.get('id_token')
