@@ -2,6 +2,7 @@ import {data, Form, Link, redirect} from 'react-router'
 import {requireAuthentication} from '~/utils/misc'
 import {sessionCookie} from '~/utils/session.server'
 import type {Route} from './+types/profile'
+import auth0Banner from '/auth0_banner.png'
 
 interface Auth0User {
 	sub: string
@@ -74,7 +75,7 @@ export default function Profile({loaderData}: Route.ComponentProps) {
 				{/* Profile Card */}
 				<div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden border border-gray-100 dark:border-gray-700">
 					{/* Header Gradient - FIXED CSS */}
-					<img className="h-40 w-full object-cover" src="/auth0_banner.png"></img>
+					<img className="h-40 w-full object-cover" src={auth0Banner} alt="auth0" />
 
 					{/* Profile Content */}
 					<div className="relative px-8 pb-8">
