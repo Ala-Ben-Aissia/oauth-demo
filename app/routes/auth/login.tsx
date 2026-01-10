@@ -45,7 +45,7 @@ async function auth0Action(request: Request) {
 	// Build Auth0 authorization URL
 	const authorizationUrl = new URL(process.env.AUTH0_AUTHORIZATION_URL)
 	authorizationUrl.searchParams.set('client_id', process.env.AUTH0_CLIENT_ID)
-	const redirectUri = `${getDomainURL(request)}/callback`
+	const redirectUri = `${getDomainURL(request)}/auth/callback`
 	authorizationUrl.searchParams.set('redirect_uri', redirectUri)
 	authorizationUrl.searchParams.set('response_type', 'code')
 	authorizationUrl.searchParams.set('scope', 'openid email profile offline_access') // offline_access for refresh tokens
