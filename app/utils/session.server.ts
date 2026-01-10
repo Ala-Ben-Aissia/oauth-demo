@@ -7,7 +7,10 @@ type SessionData = {
 	id_token: string
 	scope: string
 	token_type: string
-	expires_at: number
+	access_token_expires_at: number
+	id_token_expires_at: number
+	refresh_token: string
+	auth_time: number
 }
 
 export const sessionCookie = createCookieSessionStorage<SessionData>({

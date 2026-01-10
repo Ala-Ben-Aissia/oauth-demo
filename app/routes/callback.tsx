@@ -1,4 +1,6 @@
+import {jwtDecode} from 'jwt-decode'
 import {data, redirect} from 'react-router'
+import {logger} from '~/utils/logger.server'
 import {invariant} from '~/utils/misc'
 import {sessionCookie} from '~/utils/session.server'
 import type {Route} from './+types/callback'
@@ -55,6 +57,7 @@ export async function loader({request}: Route.LoaderArgs) {
 
 		if (!response.ok) {
 			const errorData = await response.text()
+			logger.error('Token exchange failed', errorData)
 			throw new Error(`Token exchange failed: ${errorData}`)
 		}
 
@@ -64,15 +67,25 @@ export async function loader({request}: Route.LoaderArgs) {
 			scope: string
 			token_type: string
 			expires_in: number // in seconds
+			refresh_token: string
 		}
-		console.log({tokens})
+		logger.auth('Exchanged authorization code for tokens', {code, tokens})
 		// Store tokens in session
 		session.set('access_token', tokens.access_token)
 		session.set('id_token', tokens.id_token)
 		session.set('scope', tokens.scope)
 		session.set('token_type', tokens.token_type)
-		const expiresAt = Date.now() + tokens.expires_in * 1000
-		session.set('expires_at', expiresAt)
+		const accessTokenExpiresAt = Date.now() + tokens.expires_in * 1000
+		session.set('access_token_expires_at', accessTokenExpiresAt)
+		const idTokenClaim = jwtDecode(tokens.id_token)
+		session.set('id_token_expires_at', (idTokenClaim.exp ?? 0) * 1000)
+		if (tokens.refresh_token) {
+			session.set('refresh_token', tokens.refresh_token)
+		}
+		if ('auth_time' in idTokenClaim && typeof idTokenClaim.auth_time === 'number') {
+			// for sensitive route protection (e.g. requireRecentLogin)
+			session.set('auth_time', idTokenClaim.auth_time)
+		}
 
 		// Clear OAuth flow data
 		session.unset('code_verifier')

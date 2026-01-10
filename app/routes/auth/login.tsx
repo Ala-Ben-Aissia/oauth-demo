@@ -1,6 +1,6 @@
 import {Form, Link, redirect} from 'react-router'
 import {Auth0Icon, GithubIcon, GoogleIcon} from '~/components/icons'
-import {generateState, invariant, isExpired, PKCE} from '~/utils/misc'
+import {generateState, invariant, PKCE, requireAnonymous} from '~/utils/misc'
 import {sessionCookie} from '~/utils/session.server'
 import type {Route} from './+types/login'
 
@@ -12,11 +12,7 @@ export function meta() {
 }
 
 export async function loader({request}: Route.LoaderArgs) {
-	const session = await sessionCookie.getSession(request.headers.get('Cookie'))
-	if (session.has('id_token') && !isExpired(session.get('expires_at'))) {
-		return redirect('/profile')
-	}
-	return null
+	await requireAnonymous(request)
 }
 
 function githubAction(request: Request) {
@@ -45,11 +41,12 @@ async function auth0Action(request: Request) {
 	authorizationUrl.searchParams.set('client_id', process.env.AUTH0_CLIENT_ID)
 	authorizationUrl.searchParams.set('redirect_uri', process.env.AUTH0_CALLBACK_URL)
 	authorizationUrl.searchParams.set('response_type', 'code')
-	authorizationUrl.searchParams.set('scope', 'openid email profile')
+	authorizationUrl.searchParams.set('scope', 'openid email profile offline_access') // offline_access for refresh tokens
 	authorizationUrl.searchParams.set('state', state)
 	authorizationUrl.searchParams.set('code_challenge', codeChallenge)
 	authorizationUrl.searchParams.set('code_challenge_method', 'S256')
-	authorizationUrl.searchParams.set('max_age', (60 * 60 * 24 * 7).toString())
+	authorizationUrl.searchParams.set('max_age', (60 * 60 * 24 * 7).toString()) // Auth0 session validity => 7 days before showing login screen again
+	// for dev purposes we can make max_age shorter (e.g. 1 hour)
 
 	return redirect(authorizationUrl.toString(), {
 		headers: {

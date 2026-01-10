@@ -1,5 +1,5 @@
 import {data, Form, Link, redirect} from 'react-router'
-import {isExpired} from '~/utils/misc'
+import {requireAuthentication} from '~/utils/misc'
 import {sessionCookie} from '~/utils/session.server'
 import type {Route} from './+types/profile'
 
@@ -16,17 +16,12 @@ interface Auth0User {
 }
 
 export async function loader({request}: Route.LoaderArgs) {
+	await requireAuthentication(request)
 	const session = await sessionCookie.getSession(request.headers.get('Cookie'))
 	const accessToken = session.get('access_token')
-	const idToken = session.get('id_token')
-	const expiresAt = session.get('expires_at')
-
-	if (!idToken || isExpired(expiresAt)) {
-		throw redirect('/auth/login')
-	}
 
 	try {
-		const response = await fetch(process.env.AUTH0_USER_INFO_URL!, {
+		const response = await fetch(process.env.AUTH0_USER_INFO_URL, {
 			headers: {Authorization: `Bearer ${accessToken}`},
 		})
 
