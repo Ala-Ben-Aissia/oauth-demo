@@ -12,7 +12,7 @@ import type {Route} from './+types/login'
 
 export function meta() {
 	return [
-		{title: 'Sign In - OAuth App'},
+		{title: 'OAuth Demo - Sign In'},
 		{name: 'description', content: 'Sign in with GitHub, Google, or Auth0'},
 	]
 }

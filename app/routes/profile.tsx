@@ -346,3 +346,10 @@ export default function Profile({loaderData}: Route.ComponentProps) {
 		</div>
 	)
 }
+
+export function meta() {
+	return [
+		{title: 'OAuth Demo - Profile'},
+		{name: 'description', content: 'Profile page of OAuth Demo app.'},
+	]
+}

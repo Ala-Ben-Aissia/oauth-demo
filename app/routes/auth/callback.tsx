@@ -3,7 +3,7 @@ import {data, redirect} from 'react-router'
 import {logger} from '~/utils/logger.server'
 import {getDomainURL, invariant} from '~/utils/misc'
 import {sessionCookie} from '~/utils/session.server'
-import type {Route} from '../+types/callback'
+import type {Route} from './+types/callback'
 
 export async function loader({request}: Route.LoaderArgs) {
 	const url = new URL(request.url)
