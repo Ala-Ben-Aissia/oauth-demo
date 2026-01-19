@@ -70,7 +70,7 @@ export async function action({request}: Route.ActionArgs) {
 
 	invariant(
 		provider === 'github' || provider === 'google' || provider === 'auth0',
-		'Invalid provider selected'
+		'Invalid provider selected',
 	)
 
 	switch (provider) {

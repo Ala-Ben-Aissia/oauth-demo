@@ -6,3 +6,4 @@
 /.react-router/
 /build/
 /.well-known/
+/app/generated/prisma
